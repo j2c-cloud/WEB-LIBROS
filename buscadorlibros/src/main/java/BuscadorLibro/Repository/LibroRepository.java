@@ -11,10 +11,10 @@ import java.util.List;
 public interface LibroRepository extends JpaRepository<Libro,Long>{
 
 	@Query("""
-			SELECT t FROM Libro t WHERE LOWER(t.nombre) LIKE LOWER(CONCAT('%',:buscar,'%'))
-			OR LOWER(t.categoria) LIKE LOWER(CONCAT('%',:buscar,'%'))
-			OR LOWER(t.descripcion) LIKE LOWER(CONCAT('%',:buscar,'%'))
+			SELECT t FROM Libro t WHERE LOWER(t.titulo) LIKE LOWER(CONCAT('%',:buscar,'%'))
+			OR LOWER(t.genero) LIKE LOWER(CONCAT('%',:buscar,'%'))
+			OR LOWER(t.autor) LIKE LOWER(CONCAT('%',:buscar,'%'))
 			""")
-	List<Libro> buscarTecnologia(
+	List<Libro> buscarLibro(
 			@Param("buscar") String buscar);
 }

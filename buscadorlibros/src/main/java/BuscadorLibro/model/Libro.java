@@ -4,15 +4,15 @@ import jakarta.persistence.*;
 
 
 @Entity //indica que es una entidad de base de datos
-@Table(name="tecnologia") //indica el nombre de la tabla de la bbdd
+@Table(name="libros") //indica el nombre de la tabla de la bbdd
 public class Libro {
 
 	@Id //identifica la clave primaria
 	@GeneratedValue(strategy=GenerationType.IDENTITY) //genera automaticamente el identificador
 	private Long id;
-	private String nombre;
-	private String categoria;
-	private String descripcion;
+	private String titulo;
+	private String genero;
+	private String autor;
 	
 	public Libro() {}
 
@@ -20,28 +20,28 @@ public class Libro {
 		return id;
 	}
 
-	public String getNombre() {
-		return nombre;
+	public String getTitulo() {
+		return titulo;
 	}
 
-	public void setNombre(String nombre) {
-		this.nombre = nombre;
+	public void setTitulo(String titulo) {
+		this.titulo = titulo;
 	}
 
-	public String getCategoria() {
-		return categoria;
+	public String getGenero() {
+		return genero;
 	}
 
-	public void setCategoria(String categoria) {
-		this.categoria = categoria;
+	public void setGenero(String genero) {
+		this.genero = genero;
 	}
 
-	public String getDescripcion() {
-		return descripcion;
+	public String getAutor() {
+		return autor;
 	}
 
-	public void setDescripcion(String descripcion) {
-		this.descripcion = descripcion;
+	public void setAutor(String autor) {
+		this.autor = autor;
 	}
 	
 	

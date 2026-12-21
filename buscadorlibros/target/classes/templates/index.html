@@ -219,28 +219,28 @@
 				</tr>
 			</thead>
 				<tbody>
-					<tr th:each="tec : ${tecnologias}">
-						<td th:text="${tec.id}"></td>
-						<td th:text="${tec.nombre}"></td>
-						<td th:text="${tec.categoria}"></td>
-						<td th:text="${tec.descripcion}"></td>
+					<tr th:each="lib : ${libros}">
+						<td th:text="${lib.id}"></td>
+						<td th:text="${lib.titulo}"></td>
+						<td th:text="${lib.genero}"></td>
+						<td th:text="${lib.autor}"></td>
 						<td>
 							<div class="acciones">
 								<button type="button" class="btn-editar" title="Editar"
-								        th:data-id="${tec.id}"
-								        th:data-nombre="${tec.nombre}"
-								        th:data-categoria="${tec.categoria}"
-								        th:data-descripcion="${tec.descripcion}"
+								        th:data-id="${lib.id}"
+								        th:data-titulo="${lib.titulo}"
+								        th:data-genero="${lib.genero}"
+								        th:data-autor="${lib.autor}"
 								        onclick="abrirEditar(this)">✏️</button>
 
-								<form class="form-eliminar" method="post" th:action="@{/eliminar/{id}(id=${tec.id})}"
+								<form class="form-eliminar" method="post" th:action="@{/eliminar/{id}(id=${lib.id})}"
 								      onsubmit="return confirm('¿Seguro que quieres eliminar este libro?');">
 									<button type="submit" class="btn-eliminar" title="Eliminar">🗑️</button>
 								</form>
 							</div>
 						</td>
 					</tr>
-					<tr th:if="${#lists.isEmpty(tecnologias)}">
+					<tr th:if="${#lists.isEmpty(libros)}">
 						<td colspan="5">No se han encontrado resultados</td>
 					</tr>
 				</tbody>
@@ -249,13 +249,13 @@
 			<h3 id="tituloModal">Editar libro</h3>
 			<form id="formEditar" method="post">
 				<label>Título</label>
-				<input type="text" name="nombre" id="editNombre" required>
+				<input type="text" name="titulo" id="editTitulo" required>
 
 				<label>Género</label>
-				<input type="text" name="categoria" id="editCategoria" required>
+				<input type="text" name="genero" id="editGenero" required>
 
 				<label>Autor</label>
-				<input name="descripcion" id="editDescripcion" rows="4"></textarea>
+				<input name="autor" id="editAutor"></textarea>
 
 				<div class="modal-botones">
 					<button type="submit" class="btn-actualizar" id="btnGuardar">Guardar</button>
@@ -268,19 +268,20 @@
 
 			function abrirEditar(btn)
 			{
+				document.getElementById('tituloModal').textContent = 'Editar libro';
 				document.getElementById('formEditar').action = '/actualizar/' + btn.dataset.id;
-				document.getElementById('editNombre').value = btn.dataset.nombre;
-				document.getElementById('editCategoria').value = btn.dataset.categoria;
-				document.getElementById('editDescripcion').value = btn.dataset.descripcion;
+				document.getElementById('editTitulo').value = btn.dataset.titulo;
+				document.getElementById('editGenero').value = btn.dataset.genero;
+				document.getElementById('editAutor').value = btn.dataset.autor;
 				modal.showModal();
 			}
 			function abrirNuevo()
 			{
 				document.getElementById('tituloModal').textContent = 'Nuevo libro';
 				document.getElementById('formEditar').action = '/nuevo';
-				document.getElementById('editNombre').value = '';
-				document.getElementById('editCategoria').value = '';
-				document.getElementById('editDescripcion').value = '';
+				document.getElementById('editTitulo').value = '';
+				document.getElementById('editGenero').value = '';
+				document.getElementById('editAutor').value = '';
 				document.getElementById('btnGuardar').textContent = 'Guardar';
 				document.getElementById('modalEditar').showModal();
 			}

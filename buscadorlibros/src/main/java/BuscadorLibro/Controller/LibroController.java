@@ -33,10 +33,10 @@ public class LibroController {
 		}
 		else 
 		{
-			resultados=repository.buscarTecnologia(buscar);
+			resultados=repository.buscarLibro(buscar);
 		}
 		
-		model.addAttribute("tecnologias",resultados);
+		model.addAttribute("libros",resultados);
 		model.addAttribute("buscar",buscar);
 		model.addAttribute("total",resultados.size());
 		
@@ -50,27 +50,27 @@ public class LibroController {
 	}
 	@PostMapping("/actualizar/{id}")
 	public String actualizar(@PathVariable Long id,
-	                         @RequestParam String nombre,
-	                         @RequestParam String categoria,
-	                         @RequestParam String descripcion)
+	                         @RequestParam String titulo,
+	                         @RequestParam String genero,
+	                         @RequestParam String autor)
 	{
-		Libro tec = repository.findById(id).orElseThrow();
-		tec.setNombre(nombre);
-		tec.setCategoria(categoria);
-		tec.setDescripcion(descripcion);
-		repository.save(tec);
+		Libro lib = repository.findById(id).orElseThrow();
+		lib.setTitulo(titulo);
+		lib.setGenero(genero);
+		lib.setAutor(autor);
+		repository.save(lib);
 		return "redirect:/";
 	}
 	@PostMapping("/nuevo")
-	public String nuevo(@RequestParam String nombre,
-	                    @RequestParam String categoria,
-	                    @RequestParam String descripcion)
+	public String nuevo(@RequestParam String titulo,
+	                    @RequestParam String genero,
+	                    @RequestParam String autor)
 	{
-		Libro tec = new Libro();
-		tec.setNombre(nombre);
-		tec.setCategoria(categoria);
-		tec.setDescripcion(descripcion);
-		repository.save(tec);
+		Libro lib = new Libro();
+		lib.setTitulo(titulo);
+		lib.setGenero(genero);
+		lib.setAutor(autor);
+		repository.save(lib);
 		return "redirect:/";
 	}
 }
